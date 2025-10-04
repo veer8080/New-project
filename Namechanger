@@ -1,0 +1,46 @@
+
+import os
+
+def batch_rename_tool():
+    # 1. फ़ोल्डर का रास्ता पूछना (Ask for the folder path)
+    folder_path = input("उस फ़ोल्डर का पूरा रास्ता (path) डालें जिसकी फ़ाइलों का नाम बदलना है: ")
+
+    # 2. नया टेक्स्ट पूछना (Ask for the new text to add)
+    prefix = input("वह टेक्स्ट डालें जो आप फ़ाइल के नाम के 'आगे' जोड़ना चाहते हैं (जैसे: 'New_'): ")
+
+    # यह सुनिश्चित करना कि फ़ोल्डर मौजूद है या नहीं (Ensure the folder exists)
+    if not os.path.isdir(folder_path):
+        print(f"माफ़ करें, यह फ़ोल्डर मौजूद नहीं है: {folder_path}")
+        return
+
+    # फ़ाइलों को प्रोसेस करना (Process the files)
+    print("\n--- नाम बदलना शुरू हो रहा है ---")
+    file_count = 0
+
+    try:
+        # फ़ोल्डर के अंदर की सभी चीज़ों को देखना (Look at all items inside the folder)
+        for filename in os.listdir(folder_path):
+            # सुनिश्चित करें कि यह एक फ़ाइल है, फ़ोल्डर नहीं (Make sure it's a file, not a folder)
+            old_file_path = os.path.join(folder_path, filename)
+
+            if os.path.isfile(old_file_path):
+                # नया नाम बनाना (Create the new name)
+                # नया नाम = prefix + पुराना नाम
+                new_filename = prefix + filename
+                new_file_path = os.path.join(folder_path, new_filename)
+
+                # फ़ाइल का नाम बदलना (Rename the file)
+                os.rename(old_file_path, new_file_path)
+
+                print(f"बदला गया: '{filename}' -> '{new_filename}'")
+                file_count += 1
+
+        print("\n--- नाम बदलने का काम पूरा हुआ ---")
+        print(f"कुल {file_count} फ़ाइलों का नाम सफलतापूर्वक बदला गया।")
+
+    except Exception as e:
+        print(f"एक त्रुटि (Error) हुई: {e}")
+
+# टूल को चलाना (Run the tool)
+if __name__ == "__main__":
+    batch_rename_tool()
